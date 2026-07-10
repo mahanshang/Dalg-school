@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خبر دالگ مدرسه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notify.css">
+</head>
+<body>
+
+<div class="ntf-page">
+
+  <!-- ================= هدر شبیه کانال تلگرام ================= -->
+  <header class="ntf-header">
+    <button class="ntf-back" onclick="history.back()" aria-label="بازگشت">→</button>
+
+    <div class="ntf-title-wrap">
+      <h1>
+        خبر دالگ مدرسه
+        <svg class="ntf-verified" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path fill="#3B9EFF" d="M12 2l2.4 1.2 2.6-.6 1.6 2.1 2.6.9.1 2.7 1.7 2.1-1.7 2.1-.1 2.7-2.6.9-1.6 2.1-2.6-.6L12 22l-2.4-1.2-2.6.6-1.6-2.1-2.6-.9-.1-2.7L1 12l1.7-2.1.1-2.7 2.6-.9 1.6-2.1 2.6.6L12 2Z"/>
+          <path fill="#fff" d="M9.9 15.7 6.6 12.4l1.2-1.2 2.1 2.1 5-5 1.2 1.2Z"/>
+        </svg>
+      </h1>
+      <p>کانال</p>
+    </div>
+
+    <div class="ntf-avatar">👤</div>
+
+    <button class="ntf-menu" aria-label="منو">⋮</button>
+  </header>
+
+  <!-- ================= لیست اعلان‌ها ================= -->
+  <main class="ntf-feed" id="ntf-feed">
+    <!-- کارت‌های skeleton تا زمان لود -->
+    <div class="ntf-skeleton"></div>
+    <div class="ntf-skeleton"></div>
+    <div class="ntf-skeleton"></div>
+  </main>
+
+  <footer class="ntf-mute-bar">🔕 بی‌صدا</footer>
+
+</div>
+
+<script src="notify.js"></script>
+</body>
+</html>

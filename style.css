@@ -1,0 +1,293 @@
+/* ====================================================================
+   Dalg School — style.css
+   تم: «دفتر مشق مدرسه» — تخته سبز + کاغذ دفتر + برچسب‌های رنگی
+   همه‌ی رنگ‌ها و فونت‌ها در متغیرهای بالا هستن، برای شخصی‌سازی سریع
+   ==================================================================== */
+
+:root{
+  /* رنگ پایه */
+  --board:        #24443A;   /* سبز تخته کلاس */
+  --board-dark:   #1A332C;
+  --paper:        #EFE7D6;   /* رنگ کاغذ دفتر */
+  --paper-card:   #FFFDF6;
+  --ink:          #26302A;   /* رنگ جوهر / متن اصلی */
+  --ink-soft:     #5C6660;
+
+  --chalk-yellow: #F2C14E;   /* گچ زرد - تاکید اصلی */
+  --marker-red:   #D6483F;   /* ماژیک قرمز - تاکید دوم */
+  --slate-blue:   #3C6E8F;   /* آبی لوح - لینک/گرید */
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --font-display: "Vazirmatn", sans-serif;
+  --font-body: "Vazirmatn", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --shadow-card: 0 6px 0 rgba(36,68,58,0.10), 0 10px 24px rgba(36,68,58,0.10);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body{
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* بافت گچ/کاغذ ملایم پشت کل صفحه */
+.board-texture{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(rgba(36,68,58,0.045) 1px, transparent 1px),
+    radial-gradient(rgba(36,68,58,0.03) 1px, transparent 1px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+a{ color: inherit; text-decoration: none; }
+button{ font-family: inherit; }
+
+.container{
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 18px 60px;
+}
+
+/* ================= HEADER ================= */
+.header{
+  background: linear-gradient(180deg, var(--board) 0%, var(--board-dark) 100%);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #F4EFE1;
+  position: relative;
+  box-shadow: var(--shadow-card);
+  /* لبه کنده‌شده کاغذ در پایین هدر */
+  clip-path: polygon(
+    0 0, 100% 0, 100% 96%,
+    97% 100%, 92% 96%, 87% 100%, 82% 96%, 77% 100%, 72% 96%, 67% 100%,
+    62% 96%, 57% 100%, 52% 96%, 47% 100%, 42% 96%, 37% 100%, 32% 96%,
+    27% 100%, 22% 96%, 17% 100%, 12% 96%, 7% 100%, 2% 96%, 0 100%
+  );
+  padding-bottom: 32px;
+  margin-bottom: 6px;
+}
+
+.profile{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-wrap{
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--chalk-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+.logo{ width: 30px; height: 30px; object-fit: contain; }
+
+.titles h1{
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 2px;
+  letter-spacing: 0.2px;
+}
+
+.titles p{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin: 0;
+  color: #C9D6CD;
+}
+
+#viewBtn{
+  background: var(--marker-red);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.18);
+  transition: transform 0.15s ease;
+}
+#viewBtn:hover{ transform: translateY(-1px); }
+#viewBtn:active{ transform: translateY(1px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); }
+#viewBtn:focus-visible{ outline: 3px solid var(--chalk-yellow); outline-offset: 2px; }
+
+/* ================= SECTIONS ================= */
+.section{ margin: 22px 0; }
+
+/* برچسب دفترچه‌ای بالای هر بخش (اختیاری، به‌صورت خودکار از CSS میاد) */
+.section[data-section="cards-main"]::before{ content: "بخش‌ها"; }
+.section[data-section="grid-main"]::before{ content: "دسترسی سریع"; }
+.section[data-section="cards-social"]::before{ content: "ارتباطات"; }
+
+.section::before{
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  margin: 0 4px 10px;
+  text-transform: uppercase;
+}
+
+/* ================= کارت‌های بزرگ ================= */
+.cards{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card{
+  background: var(--paper-card);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(36,68,58,0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover{ transform: translateY(-2px) rotate(-0.3deg); }
+.card:focus-visible{ outline: 3px solid var(--slate-blue); outline-offset: 3px; }
+
+.card-icon{
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #FBF2D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon .icon-img{ width: 26px; height: 26px; object-fit: contain; }
+.card-icon .icon-emoji{ font-size: 22px; line-height: 1; }
+
+.card-text h3{
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+.card-text p{
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ================= گرید دسترسی سریع ================= */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.grid-item{
+  background: var(--paper-card);
+  border-radius: var(--radius-sm);
+  padding: 14px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  border: 1px solid rgba(36,68,58,0.06);
+  box-shadow: 0 4px 0 rgba(36,68,58,0.06);
+  transition: transform 0.15s ease;
+}
+
+.grid-item:hover{ transform: translateY(-2px); }
+.grid-item:focus-visible{ outline: 3px solid var(--slate-blue); outline-offset: 2px; }
+
+.grid-icon{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #E7F0EC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-icon .icon-img{ width: 20px; height: 20px; object-fit: contain; }
+.grid-icon .icon-emoji{ font-size: 18px; }
+
+.grid-item p{
+  font-size: 11.5px;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ================= محتوای پویا ================= */
+#content{ margin-top: 10px; }
+
+.placeholder-msg{
+  background: #FBF2D9;
+  border: 1px dashed var(--chalk-yellow);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+/* ================= فوتر ================= */
+.footer{
+  text-align: center;
+  margin-top: 30px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+/* ================= واکنش‌گرا ================= */
+@media (max-width: 420px){
+  .grid{ grid-template-columns: repeat(4, 1fr); }
+  .titles h1{ font-size: 17px; }
+}
+
+@media (min-width: 720px){
+  .cards-social .cards,
+  [data-section="cards-social"] .cards{
+    flex-direction: row;
+  }
+  [data-section="cards-social"] .card{ flex: 1; }
+}
+
+/* احترام به کاربرانی که انیمیشن کمتر می‌خوان */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; }
+}

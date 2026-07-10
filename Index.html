@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalg School | دالگ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- بافت کاغذ/تخته پس‌زمینه -->
+<div class="board-texture"></div>
+
+<div class="container">
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="profile">
+      <div class="logo-wrap">
+        <img src="icons/logo.svg" alt="لوگوی دالگ" class="logo" onerror="this.style.display='none'">
+      </div>
+      <div class="titles">
+        <h1>Dalg School</h1>
+        <p>گروه دالگ مدرسه</p>
+      </div>
+    </div>
+    <button id="viewBtn" type="button">مشاهده</button>
+  </header>
+
+  <!-- ================= بخش‌های اصلی (کارت‌های بزرگ) ================= -->
+  <section class="section" data-section="cards-main" aria-label="بخش‌های اصلی"></section>
+
+  <!-- ================= دسترسی سریع (گرید آیکون‌ها) ================= -->
+  <section class="section" data-section="grid-main" aria-label="دسترسی سریع"></section>
+
+  <!-- ================= بخش‌های اجتماعی (کارت‌های پایینی) ================= -->
+  <section class="section" data-section="cards-social" aria-label="ارتباطات"></section>
+
+  <!-- محتوایی که هنگام کلیک روی هر بخش (در صورت نبود لینک مستقیم) اینجا بارگذاری می‌شود -->
+  <div id="content"></div>
+
+  <footer class="footer">
+    <span>ساخته شده برای دانش‌آموزان دالگ ✎</span>
+  </footer>
+
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
